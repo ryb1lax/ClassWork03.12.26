@@ -1,0 +1,38 @@
+class Page(private val _number: Int, private val _text: String){
+def number: Int = _number
+def text: String = _text
+}
+class Book(private val _title: String, private val _pages: List[Page]){
+def title: String = _title
+def pages: List[Page] = _pages
+private var _authors: List[Author] = List.empty
+def authors: List[Author] = _authors
+def addAuthor(author: Author): Unit = {
+_authors = _authors :+ author
+}
+}
+class Author(private val _name: String){
+private var _books: List[Book] = List.empty
+def name: String = _name
+def books: List[Book] = _books
+def addBook(book: Book): Unit = {
+_books = _books :+ book
+}
+}
+val page1 = new Page(1, "First page")
+val page2 = new Page(2, "Second page")
+
+val book = new Book("Book 1", List(page1, page2))
+val author = new Author("Ivan")
+
+book.addAuthor(author)
+author.addBook(book)
+
+println(book.title)
+println(book.pages.size)
+println(book.authors.map(_.name))
+println(author.books.map(_.title))
+
+book.pages.foreach(page => {
+println(s"${page.number}: ${page.text}")
+})
